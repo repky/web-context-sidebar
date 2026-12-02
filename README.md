@@ -66,8 +66,8 @@ no fragile hacks.
 
 The official Chrome extension lets Muse itself drive your browser.
 Replicating that in Firefox needs a local bridge: an extension that
-talks over WebSocket to a small server on your PC. That is a bigger
-build, and a possible next step.
+talks over WebSocket to a small server on your PC, which Muse reaches
+over Tailscale. That's a bigger build.
 
 ## Publishing it officially on AMO (so other people can install it)
 
