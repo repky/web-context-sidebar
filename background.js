@@ -1,9 +1,4 @@
-// Web Context Sidebar — background script (MV3, Firefox)
-// Unofficial community build. It does NOT connect to Meta's servers
-// and cannot let the cloud Muse control your tabs like the official
-// Muse for Chrome does. It gives you Muse in a Firefox sidebar,
-// plus one-click page context that you paste into muse.ai.
-
+// Web Context Sidebar — background script
 const MUSE_URL = "https://muse.ai";
 
 function buildPrompt(page, question) {
@@ -26,7 +21,7 @@ async function getPage(tabId) {
     const page = await browser.tabs.sendMessage(tabId, { type: "GET_PAGE" });
     return page || {};
   } catch (e) {
-    // Content script can't run here (about: pages, addons.mozilla.org, PDFs, etc.)
+    // Content script cannot run on this page.
     const tab = await browser.tabs.get(tabId);
     return { title: tab.title || "", url: tab.url || "", text: "", selection: "" };
   }
@@ -39,12 +34,10 @@ async function askMuse(question, includeExcerpt = true) {
   if (!includeExcerpt) page.text = "";
   const prompt = buildPrompt(page, question);
 
-  // Save it so the sidebar can show it, and try to copy it.
   await browser.storage.local.set({ lastPrompt: prompt, lastPage: { title: page.title, url: page.url }, lastSavedAt: Date.now() });
   try {
     await navigator.clipboard.writeText(prompt);
   } catch (e) {
-    // Clipboard from background is best-effort in Firefox; sidebar copy button is the fallback.
   }
 
   await browser.tabs.create({ url: MUSE_URL });
@@ -85,15 +78,12 @@ browser.contextMenus.onClicked.addListener((info, tab) => {
   }
 });
 
-// Toolbar button toggles the sidebar (Firefox sidebarAction API).
 browser.action.onClicked.addListener(() => {
   browser.sidebarAction.open().catch(() => {
-    // If the sidebar can't open (e.g. no window), fall back to muse.ai in a tab.
     browser.tabs.create({ url: MUSE_URL });
   });
 });
 
-// Messages from the sidebar.
 browser.runtime.onMessage.addListener((msg) => {
   if (msg && msg.type === "ASK_MUSE") {
     return askMuse(msg.question, msg.includeExcerpt !== false);
