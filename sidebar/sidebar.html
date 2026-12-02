@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Context Sidebar</title>
+<link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+  <header>
+    <div class="logo">M</div>
+    <div>
+      <h1>Web Context Sidebar</h1>
+      <p class="sub">Unofficial helper for muse.ai &middot; Firefox</p>
+    </div>
+  </header>
+
+  <section class="card" id="page-card">
+    <p class="label">Current page</p>
+    <p id="page-title" class="page-title">Loading&hellip;</p>
+    <p id="page-url" class="page-url"></p>
+    <p id="page-note" class="note hidden"></p>
+  </section>
+
+  <section class="card">
+    <label class="label" for="question">Ask muse.ai</label>
+    <textarea id="question" rows="3" placeholder="e.g. Summarise this page for me"></textarea>
+    <label class="check"><input type="checkbox" id="include-excerpt" checked> Include page excerpt</label>
+    <div class="row">
+      <button id="ask-btn" class="primary">Ask about this page</button>
+      <button id="copy-btn" title="Copy the prompt without opening muse.ai">Copy prompt</button>
+    </div>
+    <div class="row">
+      <button id="summarise-btn">Summarise</button>
+      <button id="explain-btn">Explain selection</button>
+      <button id="open-btn">Open muse.ai</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="label">Prompt that will be sent</p>
+    <pre id="prompt-preview">Pick an action above and the prompt will appear here. Paste it into muse.ai with Ctrl+V.</pre>
+    <p id="status" class="status"></p>
+  </section>
+
+  <footer>
+    <p>Unofficial community build, not affiliated with or endorsed by Meta. Meta only ships an official extension for Chrome. This can't let the cloud assistant control your Firefox tabs — it opens muse.ai and prepares the page context for you to paste in.</p>
+    <p>Shortcut: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> opens this sidebar.</p>
+  </footer>
+
+<script src="sidebar.js"></script>
+</body>
+</html>
