@@ -1,4 +1,5 @@
-# Web Context Sidebar — unofficial sidebar extension
+# Web Context Sidebar — unofficial sidebar extension 
+this just a muse created project not fully done by me.
 
 A Firefox version of the Muse for Chrome idea: Muse in a side panel,
 with one-click context from the page you're on.
