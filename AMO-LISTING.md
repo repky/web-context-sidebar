@@ -63,3 +63,6 @@ AMO wants at least one screenshot. PNG, 1280x800 or similar, no personal data in
 
 ## Version notes — 1.0.2
 Rename to Web Context Sidebar following Gemini legality review: "Muse" removed from the primary product name, reference moved to muse.ai domain in subtitle/description. Content script now explicitly excludes both muse.ai and *.muse.ai. No functional change, no automation added.
+
+## Version notes — 1.0.3
+Code cleanup only: removed explanatory comments from the source files. No functional change.
