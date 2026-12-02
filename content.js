@@ -1,12 +1,9 @@
-// Muse for Firefox — content script: extracts readable text from the current page.
-// Runs on normal web pages only. It never runs on muse.ai itself.
-
+// Content script: extracts readable text from the current page.
 function cleanText(s) {
   return (s || "").replace(/\s+/g, " ").trim();
 }
 
 function getPageText() {
-  // Prefer the main article content when present, otherwise the body.
   const main = document.querySelector("article, main, [role='main']");
   const el = main || document.body;
   if (!el) return "";
