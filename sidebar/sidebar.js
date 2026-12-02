@@ -37,7 +37,6 @@ async function refreshPage() {
       }
       noteEl.classList.add("hidden");
     } catch (e) {
-      // about:, addons.mozilla.org, PDFs etc. — content scripts can't run there.
       noteEl.textContent = "Can't read this page (Firefox system page or PDF). Title + URL will still be sent.";
       noteEl.classList.remove("hidden");
     }
@@ -100,7 +99,6 @@ document.getElementById("open-btn").addEventListener("click", () => {
 document.getElementById("question").addEventListener("input", preview);
 document.getElementById("include-excerpt").addEventListener("change", preview);
 
-// Refresh when the user switches tabs.
 browser.tabs.onActivated.addListener(refreshPage);
 browser.tabs.onUpdated.addListener((tabId, change, tab) => {
   if (tab.active && change.status === "complete") refreshPage();
